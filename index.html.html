@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XR: Realidad Extendida - Computación Espacial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a00e0;
+            --secondary-color: #8e2de2;
+            --dark-color: #121212;
+            --light-color: #f8f9fa;
+            --gray-color: #e9ecef;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-content h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-content p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            opacity: 0.9;
+        }
+
+        .xr-badge {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-top: 1rem;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Secciones principales */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* Introducción */
+        .intro {
+            background-color: white;
+        }
+
+        .intro-content {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .highlight {
+            background: linear-gradient(to right, rgba(142, 45, 226, 0.1), rgba(74, 0, 224, 0.1));
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            border-left: 5px solid var(--primary-color);
+            margin: 2rem 0;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Reto de lectura */
+        .reading-challenge {
+            background-color: var(--gray-color);
+        }
+
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .challenge-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .challenge-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .challenge-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .challenge-card i {
+            font-size: 1.5rem;
+        }
+
+        /* Métodos de escritura */
+        .input-methods {
+            background-color: white;
+        }
+
+        .methods-table-container {
+            overflow-x: auto;
+            margin-top: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        thead {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .pros-cons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .pro {
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .con {
+            color: var(--danger-color);
+            font-weight: bold;
+        }
+
+        /* Posibilidades narrativas */
+        .narrative-possibilities {
+            background-color: var(--gray-color);
+        }
+
+        .possibilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .possibility-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .possibility-card:hover {
+            transform: scale(1.02);
+        }
+
+        .possibility-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .possibility-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+        }
+
+        /* Diseño UX */
+        .ux-design {
+            background-color: white;
+        }
+
+        .ux-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .ux-item {
+            background-color: var(--gray-color);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .ux-item:hover {
+            background-color: #e2e6ea;
+        }
+
+        .ux-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Curiosidad */
+        .curiosity {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .curiosity-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .curiosity h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #8e2de2;
+        }
+
+        /* Fuente */
+        .source {
+            padding: 2rem 0;
+            background-color: #f8f9fa;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+            border-top: 1px solid #ddd;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            section {
+                padding: 2.5rem 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .header-content p {
+                font-size: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.5rem;
+            }
+            
+            th, td {
+                padding: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>XR: Realidad Extendida</h1>
+                <p>La realidad aumentada (AR) y realidad virtual (VR), englobadas bajo el término XR (Extended Reality), no son solo una traslación de lo que hacemos en una pantalla plana; representan un cambio de paradigma hacia la computación espacial.</p>
+                <div class="xr-badge">
+                    <i class="fas fa-vr-cardboard"></i> Computación Espacial
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Introducción -->
+    <section class="intro">
+        <div class="container">
+            <div class="section-title">
+                <h2>El Cambio de Paradigma</h2>
+            </div>
+            <div class="intro-content">
+                <p>La computación espacial redefine nuestra interacción con la tecnología, trasladándonos de interfaces planas a entornos tridimensionales donde la información se integra en nuestro espacio físico o nos sumerge en mundos completamente nuevos.</p>
+                
+                <div class="highlight">
+                    <p>Aquí tienes un desglose de los retos, tecnologías y el estado actual de esta disciplina:</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reto de la lectura -->
+    <section class="reading-challenge">
+        <div class="container">
+            <div class="section-title">
+                <h2>1. El Reto de la Lectura (Legibilidad Espacial)</h2>
+            </div>
+            <p style="text-align: center; margin-bottom: 2rem; max-width: 900px; margin-left: auto; margin-right: auto;">Leer en un entorno inmersivo es físicamente más exigente que leer en papel o en una tablet debido a varios factores técnicos:</p>
+            
+            <div class="challenge-grid">
+                <div class="challenge-card">
+                    <h3><i class="fas fa-eye"></i> Distancia de Vergence-Acomodación</h3>
+                    <p>En VR, tus ojos se enfocan en una pantalla fija (acomodación) pero convergen en objetos que parecen estar a distintas distancias. Esto causa fatiga visual si el texto no está a la distancia óptima (generalmente entre 1.5 y 3 metros virtuales).</p>
+                </div>
+                
+                <div class="challenge-card">
+                    <h3><i class="fas fa-expand-alt"></i> Resolución (PPD - Píxeles por Grado)</h3>
+                    <p>Para que el texto sea tan nítido como en un libro, necesitamos una densidad de píxeles muy alta. Los visores modernos (como el Apple Vision Pro o Quest 3) han mejorado esto, permitiendo finalmente leer textos largos sin mareos.</p>
+                </div>
+                
+                <div class="challenge-card">
+                    <h3><i class="fas fa-font"></i> Renderizado de Fuentes</h3>
+                    <p>Se utilizan técnicas como el SDF (Signed Distance Fields) para que las letras no se pixelen al acercarte a ellas o al verlas desde ángulos oblicuos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Métodos de escritura -->
+    <section class="input-methods">
+        <div class="container">
+            <div class="section-title">
+                <h2>2. Métodos de Escritura (Input de Texto)</h2>
+            </div>
+            <p style="text-align: center; margin-bottom: 2rem; max-width: 900px; margin-left: auto; margin-right: auto;">Escribir "en el aire" es uno de los mayores desafíos de usabilidad. Actualmente, existen tres enfoques principales:</p>
+            
+            <div class="methods-table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Método</th>
+                            <th>Descripción</th>
+                            <th>Pros/Contras</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Teclados Virtuales</strong></td>
+                            <td>Flotan en el espacio y se tocan con los dedos o punteros.</td>
+                            <td class="pros-cons">
+                                <span class="pro">🟢 Familiar</span>
+                                <span class="con">🔴 Cansancio en los brazos ("Gorilla Arm")</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Seguimiento de Manos</strong></td>
+                            <td>El visor reconoce tus dedos "tecleando" en cualquier superficie plana.</td>
+                            <td class="pros-cons">
+                                <span class="pro">🟢 Natural</span>
+                                <span class="con">🔴 Falta de retroalimentación táctil (Haptic feedback)</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dictado por Voz</strong></td>
+                            <td>El sistema traduce tu voz a texto en tiempo real.</td>
+                            <td class="pros-cons">
+                                <span class="pro">🟢 Rápido y eficiente</span>
+                                <span class="con">🔴 Problemas de privacidad y ruido ambiental</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Continuidad Física</strong></td>
+                            <td>Usar un teclado Bluetooth real que se "ve" dentro de la VR.</td>
+                            <td class="pros-cons">
+                                <span class="pro">🟢 El más productivo</span>
+                                <span class="con">🔴 Menos "inmersivo"</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nuevas posibilidades narrativas -->
+    <section class="narrative-possibilities">
+        <div class="container">
+            <div class="section-title">
+                <h2>3. Nuevas Posibilidades Narrativas</h2>
+            </div>
+            <p style="text-align: center; margin-bottom: 2rem; max-width: 900px; margin-left: auto; margin-right: auto;">La inmersión permite que el texto deje de ser estático y se convierta en parte del entorno:</p>
+            
+            <div class="possibilities-grid">
+                <div class="possibility-card">
+                    <h3>Texto Emplazado</h3>
+                    <p>En AR, las instrucciones de un manual pueden "flotar" directamente sobre la pieza del motor que estás reparando.</p>
+                </div>
+                
+                <div class="possibility-card">
+                    <h3>Tipografía Reactiva</h3>
+                    <p>Textos que cambian de tamaño, color o forma dependiendo de dónde mires o de tu estado emocional (medido por sensores biométricos).</p>
+                </div>
+                
+                <div class="possibility-card">
+                    <h3>Lectura Multidimensional</h3>
+                    <p>Imagina leer un libro sobre la Antigua Roma mientras el entorno a tu alrededor se reconstruye según lo que dicen los párrafos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consideraciones de diseño -->
+    <section class="ux-design">
+        <div class="container">
+            <div class="section-title">
+                <h2>4. Consideraciones de Diseño (UX)</h2>
+            </div>
+            <p style="text-align: center; margin-bottom: 2rem; max-width: 900px; margin-left: auto; margin-right: auto;">Para que la lectura en XR sea cómoda, los diseñadores siguen estas reglas:</p>
+            
+            <div class="ux-grid">
+                <div class="ux-item">
+                    <div class="ux-icon">
+                        <i class="fas fa-circle-notch"></i>
+                    </div>
+                    <h4>Curvatura</h4>
+                    <p>Los paneles de texto largos suelen curvarse alrededor del usuario para mantener una distancia constante con los ojos.</p>
+                </div>
+                
+                <div class="ux-item">
+                    <div class="ux-icon">
+                        <i class="fas fa-adjust"></i>
+                    </div>
+                    <h4>Contraste</h4>
+                    <p>Se evitan los fondos blancos puros (por el brillo excesivo) y se prefieren fondos oscuros con texto claro o translúcidos con "vidrio esmerilado".</p>
+                </div>
+                
+                <div class="ux-item">
+                    <div class="ux-icon">
+                        <i class="fas fa-anchor"></i>
+                    </div>
+                    <h4>Anclaje</h4>
+                    <p>El texto no debe seguir rígidamente el movimiento de la cabeza (causa náuseas); debe estar anclado al espacio o tener un movimiento suavizado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curiosidad -->
+    <section class="curiosity">
+        <div class="container">
+            <div class="curiosity-content">
+                <h3>Dato Curioso</h3>
+                <p>El concepto de "Infinite Canvas" (Lienzo Infinito) permite que no tengas que cerrar ventanas, sino simplemente moverlas a un rincón de tu habitación virtual, creando una oficina de 360 grados.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fuente -->
+    <div class="source">
+        <div class="container">
+            <p><strong>Fuente:</strong> Fernández Muñoz | Abr 20, 2025, obtenido de <a href="https://ciberimaginario.es/2025/04/20/xr-y-computacion-espacial-en-el-ambito-de-la-sostenibilidad-y-la-economia-circular/#:~:text=Hablamos%20sobre%20La%20realidad%20extendida%20(XR%20(,la%20econom%C3%ADa%20circular%20no%20son%20una%20excepci%C3%B3n." target="_blank">ciberimaginario.es</a></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2025 | XR: Realidad Extendida - Computación Espacial</p>
+            <p style="margin-top: 10px; opacity: 0.8; font-size: 0.9rem;">
+                <i class="fas fa-vr-cardboard"></i> AR · VR · XR · Computación Espacial
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Efecto de animación al hacer scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animación de aparición de elementos al hacer scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Aplicar animación a los elementos
+            const animateElements = document.querySelectorAll('.challenge-card, .possibility-card, .ux-item');
+            animateElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
